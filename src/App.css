@@ -1,0 +1,204 @@
+/* Reset e variáveis */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #FF5A5F;
+  --secondary-color: #00A699;
+  --accent-color: #FC642D;
+  --text-dark: #484848;
+  --text-light: #767676;
+  --background: #FAFAFA;
+  --white: #FFFFFF;
+  --border-light: #EBEBEB;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.15);
+  --border-radius: 12px;
+  --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background: var(--background);
+  overflow-x: hidden;
+}
+
+.app {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Botões */
+.btn-primary, .btn-secondary, .btn-presentation, .btn-control {
+  border: none;
+  border-radius: var(--border-radius);
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: var(--white);
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.btn-primary:hover {
+  background: #e04348;
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--text-dark);
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--border-light);
+  font-size: 1rem;
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.btn-presentation {
+  background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+  color: var(--white);
+  padding: 1.5rem 3rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+.btn-presentation:hover:not(:disabled) {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+.btn-presentation:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-edit {
+  background: var(--secondary-color);
+  color: var(--white);
+}
+
+.btn-edit:hover {
+  background: #00918a;
+}
+
+.btn-delete {
+  background: var(--primary-color);
+  color: var(--white);
+}
+
+.btn-delete:hover {
+  background: #e04348;
+}
+
+.btn-control {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  padding: 1rem 1.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  font-size: 1rem;
+  margin: 0 0.5rem;
+}
+
+.btn-control:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* Animações globais */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes timerPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+  }
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .btn-presentation {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+  }
+  
+  .btn-control {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    margin: 0 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-control {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    margin: 0 0.25rem;
+  }
+}
