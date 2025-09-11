@@ -111,10 +111,7 @@ const Presentation = ({ texts, onGoHome }) => {
           </div>
         </div>
         
-        <div 
-          className="text-card"
-          style={{ borderColor: currentColor }}
-        >
+        <div className="text-card">
           <span className="corner-star top-left">*</span>
           <span className="corner-star top-right">*</span>
           <p className="current-text">{texts[currentTextIndex]}</p>
