@@ -69,6 +69,8 @@
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
   margin-bottom: 3rem;
+  width: 100%;
+  justify-items: center;
 }
 
 .text-card-item {
@@ -79,6 +81,8 @@
   transition: var(--transition);
   border: 2px solid transparent;
   animation: fadeInUp 0.5s ease;
+  width: 100%;
+  max-width: 400px;
 }
 
 .text-card-item:hover {
@@ -148,20 +152,26 @@
   .texts-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
+    justify-items: center;
+    width: 100%;
   }
   
   .text-card-item {
     padding: 1rem;
+    width: 100%;
+    max-width: 500px;
   }
   
   .content {
-    padding: 0 0.5rem;
+    padding: 0 1rem;
+    width: 100%;
   }
 }
 
 @media (max-width: 480px) {
   .dashboard {
-    padding: 0.5rem;
+    padding: 1rem;
+    align-items: center;
   }
   
   .logo {
@@ -175,20 +185,26 @@
   
   .header {
     margin-bottom: 2rem;
+    width: 100%;
   }
   
   .text-card-item {
     padding: 1rem;
     margin: 0;
+    width: 100%;
+    max-width: none;
   }
   
   .texts-grid {
     gap: 0.75rem;
     padding: 0;
+    width: 100%;
+    justify-items: center;
   }
   
   .add-text-section {
     margin-bottom: 2rem;
+    width: 100%;
   }
   
   .btn-presentation {
@@ -197,6 +213,7 @@
   }
   
   .content {
-    padding: 0;
+    padding: 0 0.5rem;
+    width: 100%;
   }
 }
