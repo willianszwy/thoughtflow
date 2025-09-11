@@ -33,7 +33,7 @@
 
 .history-btn {
   position: absolute;
-  top: 0;
+  top: -60px;
   right: 0;
   padding: 0.75rem 1.5rem;
 }
