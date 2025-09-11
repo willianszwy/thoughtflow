@@ -29,9 +29,16 @@ const Dashboard = ({ texts, onAddText, onEditText, onDeleteText, onStartPresenta
               <p>Clique em "Cadastrar Nova Frase" para começar!</p>
             </div>
           ) : (
-            texts.map((text, index) => (
+            texts.map((textData, index) => (
               <div key={index} className="text-card-item">
-                <div className="text-content">{text}</div>
+                <div className="text-content">
+                  {typeof textData === 'string' ? textData : textData.text}
+                </div>
+                <div className="text-duration">
+                  {typeof textData === 'object' && textData.duration && (
+                    <span className="duration-display">⏱ {textData.duration}s</span>
+                  )}
+                </div>
                 <div className="text-actions">
                   <button 
                     onClick={() => onEditText(index)} 
@@ -70,7 +77,7 @@ const Dashboard = ({ texts, onAddText, onEditText, onDeleteText, onStartPresenta
 }
 
 Dashboard.propTypes = {
-  texts: PropTypes.arrayOf(PropTypes.string).isRequired,
+  texts: PropTypes.array.isRequired,
   onAddText: PropTypes.func.isRequired,
   onEditText: PropTypes.func.isRequired,
   onDeleteText: PropTypes.func.isRequired,

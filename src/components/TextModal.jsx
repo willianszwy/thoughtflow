@@ -2,23 +2,34 @@ import { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import './TextModal.css'
 
-const TextModal = ({ isOpen, onClose, onSave, initialText, isEditing }) => {
+const TextModal = ({ isOpen, onClose, onSave, initialData, isEditing }) => {
   const [text, setText] = useState('')
+  const [duration, setDuration] = useState(60)
 
   useEffect(() => {
-    setText(initialText)
-  }, [initialText])
+    if (initialData) {
+      setText(initialData.text || '')
+      setDuration(initialData.duration || 60)
+    } else {
+      setText('')
+      setDuration(60)
+    }
+  }, [initialData])
 
   const handleSubmit = (e) => {
     e.preventDefault()
     const trimmedText = text.trim()
-    if (trimmedText) {
-      onSave(trimmedText)
+    if (trimmedText && duration > 0) {
+      onSave({
+        text: trimmedText,
+        duration: parseInt(duration)
+      })
     }
   }
 
   const handleClose = () => {
     setText('')
+    setDuration(60)
     onClose()
   }
 
@@ -62,6 +73,20 @@ const TextModal = ({ isOpen, onClose, onSave, initialText, isEditing }) => {
               {charCount}
             </span>/100
           </div>
+          
+          <div className="duration-field">
+            <label htmlFor="duration">Duração do slide (segundos):</label>
+            <input
+              id="duration"
+              type="number"
+              min="5"
+              max="300"
+              value={duration}
+              onChange={(e) => setDuration(e.target.value)}
+              className="duration-input"
+              required
+            />
+          </div>
           <div className="modal-buttons">
             <button type="button" onClick={handleClose} className="btn-secondary">
               Cancelar
@@ -80,12 +105,12 @@ TextModal.propTypes = {
   isOpen: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
   onSave: PropTypes.func.isRequired,
-  initialText: PropTypes.string,
+  initialData: PropTypes.object,
   isEditing: PropTypes.bool,
 }
 
 TextModal.defaultProps = {
-  initialText: '',
+  initialData: null,
   isEditing: false,
 }
 

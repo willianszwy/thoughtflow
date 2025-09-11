@@ -81,8 +81,21 @@
 .text-content {
   font-size: 1.1rem;
   line-height: 1.6;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
   min-height: 3rem;
+}
+
+.text-duration {
+  margin-bottom: 1rem;
+}
+
+.duration-display {
+  background: rgba(186, 84, 72, 0.1);
+  color: var(--primary-color);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
 .text-actions {

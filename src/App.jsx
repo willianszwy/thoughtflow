@@ -23,14 +23,14 @@ function App() {
     setTexts(newTexts)
   }
 
-  const addText = (text) => {
-    const newTexts = [...texts, text]
+  const addText = (textData) => {
+    const newTexts = [...texts, textData]
     saveToStorage(newTexts)
   }
 
-  const editText = (index, text) => {
+  const editText = (index, textData) => {
     const newTexts = [...texts]
-    newTexts[index] = text
+    newTexts[index] = textData
     saveToStorage(newTexts)
   }
 
@@ -49,11 +49,11 @@ function App() {
     setEditingIndex(-1)
   }
 
-  const saveText = (text) => {
+  const saveText = (textData) => {
     if (editingIndex >= 0) {
-      editText(editingIndex, text)
+      editText(editingIndex, textData)
     } else {
-      addText(text)
+      addText(textData)
     }
     closeModal()
   }
@@ -84,7 +84,7 @@ function App() {
           isOpen={isModalOpen}
           onClose={closeModal}
           onSave={saveText}
-          initialText={editingIndex >= 0 ? texts[editingIndex] : ''}
+          initialData={editingIndex >= 0 ? texts[editingIndex] : null}
           isEditing={editingIndex >= 0}
         />
       )}

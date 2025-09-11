@@ -77,6 +77,33 @@
   font-weight: 500;
 }
 
+.duration-field {
+  margin: 1rem 0;
+}
+
+.duration-field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.duration-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--border-light);
+  border-radius: var(--border-radius);
+  font-family: 'Jost', sans-serif;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.duration-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(186, 84, 72, 0.1);
+}
+
 .modal-buttons {
   display: flex;
   gap: 1rem;
