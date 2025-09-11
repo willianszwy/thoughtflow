@@ -105,6 +105,12 @@ const Presentation = ({ texts, onGoHome }) => {
       </div>
 
       <div className="presentation-content">
+        <div className="timer-display">
+          <div className="timer-circle">
+            <span className="timer-text">{timeLeft}</span>
+          </div>
+        </div>
+        
         <div 
           className="text-card"
           style={{ borderColor: currentColor }}
@@ -114,12 +120,6 @@ const Presentation = ({ texts, onGoHome }) => {
           <p className="current-text">{texts[currentTextIndex]}</p>
           <span className="corner-star bottom-left">*</span>
           <span className="corner-star bottom-right">*</span>
-        </div>
-        
-        <div className="timer-display">
-          <div className="timer-circle">
-            <span className="timer-text">{timeLeft}</span>
-          </div>
         </div>
       </div>
 

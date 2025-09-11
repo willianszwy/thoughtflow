@@ -13,7 +13,6 @@ const Dashboard = ({ texts, onAddText, onEditText, onDeleteText, onStartPresenta
       <header className="header">
         <h1 className="logo">FocusFlow</h1>
         <p className="tagline">mantenha o foco, crie sua realidade</p>
-        <button className="btn-secondary history-btn">Histórico</button>
       </header>
 
       <section className="content">
@@ -62,6 +61,10 @@ const Dashboard = ({ texts, onAddText, onEditText, onDeleteText, onStartPresenta
           </button>
         </div>
       </section>
+
+      <footer className="footer">
+        <button className="btn-secondary history-btn">Histórico</button>
+      </footer>
     </main>
   )
 }
