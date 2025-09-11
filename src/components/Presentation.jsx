@@ -9,7 +9,10 @@ const Presentation = ({ texts, onGoHome }) => {
   const [isCompleted, setIsCompleted] = useState(false)
   const timerRef = useRef(null)
 
-  const colors = ['#FF5A5F', '#00A699', '#FC642D', '#9C4DCC', '#FF6B9D', '#4ECDC4', '#45B7D1', '#FFA726']
+  // Função para determinar a cor baseada no número do slide (ímpar ou par)
+  const getSlideColor = (slideNumber) => {
+    return slideNumber % 2 === 1 ? '#e2a48a' : '#d6877f' // slide ímpar (1,3,5...) ou par (2,4,6...)
+  }
 
   useEffect(() => {
     if (texts.length === 0) {
@@ -83,24 +86,29 @@ const Presentation = ({ texts, onGoHome }) => {
     return null
   }
 
-  const currentColor = colors[currentTextIndex % colors.length]
 
   return (
     <div className="presentation">
       <div className="presentation-header">
         <div className="progress-indicators">
-          {texts.map((_, index) => (
-            <div
-              key={index}
-              className={`progress-indicator ${index <= currentTextIndex ? 'active' : ''}`}
-              style={{
-                backgroundColor: index <= currentTextIndex ? colors[index % colors.length] : 'rgba(255, 255, 255, 0.3)',
-                borderColor: index <= currentTextIndex ? '#FFFFFF' : 'rgba(255, 255, 255, 0.5)'
-              }}
-            >
-              {index + 1}
-            </div>
-          ))}
+          {texts.map((_, index) => {
+            const slideNumber = index + 1
+            const isActive = index <= currentTextIndex
+            const slideColor = getSlideColor(slideNumber)
+            
+            return (
+              <div
+                key={index}
+                className={`progress-indicator ${isActive ? 'active' : ''}`}
+                style={{
+                  backgroundColor: isActive ? slideColor : 'rgba(226, 164, 138, 0.3)',
+                  borderColor: isActive ? slideColor : 'rgba(226, 164, 138, 0.5)'
+                }}
+              >
+                {slideNumber}
+              </div>
+            )
+          })}
         </div>
       </div>
 
