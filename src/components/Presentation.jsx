@@ -35,30 +35,35 @@ const Presentation = ({ texts, onGoHome }) => {
 
   // Effect para atualizar o timer quando mudar de slide
   useEffect(() => {
-    if (currentTextIndex < texts.length) {
+    if (currentTextIndex < texts.length && !isCompleted) {
       const newDuration = getCurrentSlideDuration()
       setTimeLeft(newDuration)
     }
-  }, [currentTextIndex])
+  }, [currentTextIndex, isCompleted])
 
-  useEffect(() => {
-    if (currentTextIndex >= texts.length && !isCompleted) {
-      setIsCompleted(true)
-      clearTimer()
-      setTimeout(() => {
-        alert('Apresentação concluída! Parabéns por manter o foco!')
-        onGoHome()
-      }, 1000)
-    }
-  }, [currentTextIndex, texts.length, isCompleted, onGoHome])
 
   const startTimer = () => {
     clearTimer()
     timerRef.current = setInterval(() => {
       setTimeLeft(prev => {
         if (prev <= 1) {
-          nextText()
-          return getCurrentSlideDuration()
+          // Quando o timer chega a 0, avança para o próximo slide
+          setCurrentTextIndex(currentIndex => {
+            const newIndex = currentIndex + 1
+            // Se chegou ao fim dos slides, finaliza a apresentação
+            if (newIndex >= texts.length) {
+              setIsCompleted(true)
+              setTimeout(() => {
+                clearTimer()
+                alert('Apresentação concluída! Parabéns por manter o foco!')
+                onGoHome()
+              }, 500)
+              return currentIndex // Mantém o último índice
+            }
+            // Retorna o novo índice e o timer será atualizado pelo useEffect
+            return newIndex
+          })
+          return prev // Retorna o valor atual temporariamente
         }
         return prev - 1
       })
@@ -72,17 +77,6 @@ const Presentation = ({ texts, onGoHome }) => {
     }
   }
 
-  const nextText = () => {
-    setCurrentTextIndex(prev => {
-      const newIndex = prev + 1
-      if (newIndex < texts.length) {
-        const nextText = texts[newIndex]
-        const duration = typeof nextText === 'object' ? nextText.duration || 60 : 60
-        setTimeLeft(duration)
-      }
-      return newIndex
-    })
-  }
 
   const pausePresentation = () => {
     if (isPaused) {
