@@ -7,11 +7,18 @@
   position: relative;
   overflow: hidden;
   z-index: 10;
+  width: 100%;
+  max-width: 100vw;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .presentation-header {
   text-align: center;
   margin-bottom: 2rem;
+  width: 100%;
 }
 
 .progress-indicators {
@@ -48,6 +55,7 @@
   gap: 2rem;
   max-width: 800px;
   margin: 0 auto 3rem auto;
+  width: 100%;
 }
 
 .text-card {
@@ -136,6 +144,7 @@
   .text-card {
     padding: 2rem;
     min-height: 150px;
+    margin: 0 1rem;
   }
   
   .current-text {
@@ -152,6 +161,7 @@
   
   .progress-indicators {
     gap: 0.3rem;
+    padding: 0 1rem;
   }
   
   .progress-indicator {
@@ -162,39 +172,88 @@
 
   .presentation-controls {
     gap: 0.5rem;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .presentation-content {
+    gap: 1.5rem;
   }
 }
 
 @media (max-width: 480px) {
+  .presentation {
+    padding: 0.5rem;
+  }
+  
   .text-card {
     padding: 1.5rem;
+    margin: 0 0.5rem;
+    min-height: 120px;
   }
   
   .current-text {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+    line-height: 1.3;
   }
 
   .corner-star {
-    font-size: 1.2rem;
+    font-size: 1rem;
   }
 
   .corner-star.top-left,
   .corner-star.bottom-left {
-    left: 10px;
+    left: 8px;
   }
 
   .corner-star.top-right,
   .corner-star.bottom-right {
-    right: 10px;
+    right: 8px;
   }
 
   .corner-star.top-left,
   .corner-star.top-right {
-    top: 10px;
+    top: 8px;
   }
 
   .corner-star.bottom-left,
   .corner-star.bottom-right {
-    bottom: 10px;
+    bottom: 8px;
+  }
+  
+  .timer-text {
+    font-size: 1.3rem;
+  }
+  
+  .progress-indicators {
+    gap: 0.25rem;
+    padding: 0 0.5rem;
+  }
+  
+  .progress-indicator {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+  }
+  
+  .presentation-controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+  
+  .btn-control {
+    flex: 1;
+    min-width: 100px;
+    max-width: 150px;
+  }
+  
+  .presentation-header {
+    margin-bottom: 1.5rem;
+  }
+  
+  .presentation-content {
+    gap: 1rem;
   }
 }
